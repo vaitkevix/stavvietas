@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f2">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('sh_theme')==='dark'?'dark':'light'}catch(e){}</script>
-<script src="https://vaitkevix.cloud/sh/ui/sh-i18n.js?v=1"></script>
+<script>try{localStorage.setItem('sh_lang','lv')}catch(e){}/* tikai latviešu (2026-12-08) */</script>
+<script src="https://vaitkevix.cloud/sh/ui/sh-i18n.js?v=2"></script>
 <title>SH | Pazemes stāvvietas</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -680,7 +681,6 @@ $('btnMenu').onclick = () => {
       MGR() && g.length ? it('mGrp', 'group', L3('Grupa — iestatīt visiem', 'Группа — настроить всем', 'Group — set for all')) : '',
       MGR() ? it('mLog', 'list', L3('Žurnāls', 'Журнал', 'Log'), L3('Kas pārcelts automātiski', 'Что перенесено автоматически', 'What was moved automatically')) : '',
       can('admin') ? it('mRules', 'set', L3('Noteikumi', 'Правила', 'Rules'), L3('Paziņošana, sezona, slodze, kontrolsaraksts', 'Оповещение, сезон, нагрузка, чек-лист', 'Notice, season, workload, checklist')) : ''].join('') : ''}
-      <div class="u-row mlang">${ic('lang')}<span class="u-t"><b>${L3('Valoda', 'Язык', 'Language')}</b></span><span class="lsw">${['lv', 'ru', 'en'].map(l => `<button type="button" data-l="${l}" aria-pressed="${LG() === l}">${l.toUpperCase()}</button>`).join('')}</span></div>
       ${it('mTheme', 'moon', L3('Tumšais režīms', 'Тёмная тема', 'Dark mode'), document.documentElement.dataset.theme === 'dark' ? L3('ieslēgts', 'включена', 'on') : L3('izslēgts', 'выключена', 'off'))}
       ${it('mRef', 'refresh', L3('Atjaunot', 'Обновить', 'Refresh'))}</div><div id="mShx"></div>
     ${!window.SHXR && D ? `<button class="u-btn line" id="mOut" style="margin-top:12px">${L3('Iziet', 'Выйти', 'Sign out')}</button>` : ''}`);
