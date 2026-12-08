@@ -188,7 +188,7 @@ button,.chip,.tab{-webkit-user-select:none;user-select:none;touch-action:manipul
 <script>
 'use strict';
 /* Lietotnes iestatījumi */
-const APP = {"svc": "stav", "mode": "interval", "name": "Pazemes stāvvietas", "acc": "sand", "unit": "m²", "qtyL": "Platība, m²", "qtyPh": "Piem. 2500", "doneL": "Nomazgāts", "doneBtn": "Nomazgāts", "lower": "mazgāšana", "weather": [], "wxL": "", "maxInt": 400, "notice": true, "veidiObj": false, "actL": "Mazgāt šo stāvvietu", "notePh": "Piem. vārtu pults pie apsardzes", "objHelp": "Grafikā nonāk stāvvietas ar m² > 0. Ievadiet cik reizes gadā mazgāt pēc līguma. Datumu grafiks liek ne agrāk kā pēc paziņošanas termiņa — atzīmējiet, kad iedzīvotāji paziņoti.", "whys": ["Auto nav izbraukuši", "Nav piekļuves", "Tehnika", "Nepaspēju"]};
+const APP = {"svc": "stav", "mode": "interval", "name": "Pazemes stāvvietas", "acc": "sand", "unit": "m²", "qtyL": "Platība, m²", "qtyPh": "Piem. 2500", "doneL": "Nomazgāts", "doneBtn": "Nomazgāts", "lower": "mazgāšana", "weather": [], "wxL": "", "maxInt": 400, "notice": true, "veidiObj": false, "actL": "Mazgāt šo stāvvietu", "notePh": "Piem. vārtu pults pie apsardzes", "objHelp": "Grafikā nonāk stāvvietas ar m² > 0. Platību un reizes gadā labo Mājas lietā. Datumu grafiks liek ne agrāk kā pēc paziņošanas termiņa — atzīmējiet, kad iedzīvotāji paziņoti.", "whys": ["Auto nav izbraukuši", "Nav piekļuves", "Tehnika", "Nepaspēju"]};
 const API = 'https://vaitkevix.cloud/sh/api/' + APP.svc, IMG = 'https://vaitkevix.cloud/sh/api/img?sz=w400&id=';
 const SNOW = APP.mode === 'snow', PINK = 'shd_pin';
 const $ = (id) => document.getElementById(id);
@@ -866,31 +866,34 @@ function veidiField(sel) {
   const on = new Set(String(sel || '').split(',').filter(Boolean));
   return `<div class="f"><span class="lb">Darbi šajā objektā</span><div class="chips" id="eV">${V.map(w => `<button type="button" data-w="${esc(w)}" class="${on.has(w) ? 'on' : ''}">${esc(w)}</button>`).join('')}</div></div>`;
 }
+/* Platība, reizes gadā, līmeņi, paziņojuma vieta — labo tikai Mājas lietā (Objekts → Pakalpojumi) */
+function mlBox(o) { const d = J(o.dati), it = (l, v) => `<div><span style="display:block;font-size:12px;font-weight:800;color:var(--ink2)">${l}</span><b style="font-size:16px;font-weight:800;overflow-wrap:anywhere">${v}</b></div>`;
+  return `<div class="card f" style="margin:0 0 12px"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px">${it(esc(APP.qtyL), o.qty ? qf(o.qty) : '—')}${it('Reizes gadā (līgums)', reizes(o) || '—')}${it('Līmeņi', d.limeni || 1)}${it('Kur izlikt paziņojumu', esc(d.vieta || '—'))}</div>
+    <p style="margin:10px 0 0;font-size:13px;font-weight:700;color:var(--ink2)">Šos datus labo Mājas lietā → Objekts → Pakalpojumi.</p><a class="pill" href="/sh/#ml" target="_top" style="margin-top:8px;background:var(--surf2)">Labot Mājas lietā</a></div>`; }
 function editObj(o) {
   const s = sheet(`<div class="hd"><h3>${esc(o.adrese)}</h3>${X}</div>
     ${SNOW ? `<div class="f"><label for="eSeq">Secība maršrutā (1 = pirmais)</label><input id="eSeq" type="number" min="0" max="9999" inputmode="numeric" value="${o.seq || ''}" placeholder="Piem. 3"></div>`
-      : `<div class="row2"><div class="f"><label for="eQ">${esc(APP.qtyL)}</label><input id="eQ" type="number" min="0" step="1" inputmode="numeric" value="${o.qty || ''}" placeholder="${esc(APP.qtyPh)}"></div>
-      <div class="f"><label for="eRz">Reizes gadā (pēc līguma)</label><input id="eRz" type="number" min="1" max="52" inputmode="numeric" value="${reizes(o) || ''}" placeholder="Piem. 2"></div></div>`}
-    ${crewField(o.brigade)}${veidiField(o.veidi)}${OBJX.fields(o)}
+      : mlBox(o)}
+    ${crewField(o.brigade)}${veidiField(o.veidi)}${SNOW ? OBJX.fields(o) : ''}
     <div class="f"><label for="eNote">Piezīme izpildītājam</label><input id="eNote" value="${esc(o.piezime || '')}" placeholder="${esc(APP.notePh)}"></div>
     <div class="checks f"><label><input type="checkbox" id="eAct" ${o.aktivs === 0 || (o.aktivs == null && SNOW) ? '' : 'checked'}> ${esc(APP.actL)}</label></div>
     <div class="acts" style="grid-template-columns:1fr"><button class="btn-dk" id="eSave">Saglabāt</button></div>`);
   OBJX.bind(s);
   const ev = s.querySelector('#eV'); if (ev) ev.onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) b.classList.toggle('on'); };
   s.querySelector('#eSave').onclick = async (e) => { busy(e.target, '…');
-    try { const r = await api('saveObj', { adrese: o.adrese, qty: SNOW ? 1 : +$('eQ').value || 0, intervals: SNOW ? 0 : (+$('eRz').value ? Math.max(1, Math.floor(365 / +$('eRz').value)) : intOf(o)), seq: SNOW ? +$('eSeq').value || 0 : 0,
-        brigade: $('eBr').value.trim(), piezime: $('eNote').value.trim(), aktivs: $('eAct').checked, veidi: ev ? [...ev.querySelectorAll('.on')].map(b => b.dataset.w) : (o.veidi || ''), dati: Object.assign(OBJX.read(s, o), { reizes: +$('eRz').value || 0 }) });
+    try { const r = await api('saveObj', { adrese: o.adrese, qty: SNOW ? 1 : +o.qty || 0, intervals: SNOW ? 0 : intOf(o), seq: SNOW ? +$('eSeq').value || 0 : 0,   // platību, reizes, līmeņus, vietu labo Mājas lietā (serveris tos neņem)
+        brigade: $('eBr').value.trim(), piezime: $('eNote').value.trim(), aktivs: $('eAct').checked, veidi: ev ? [...ev.querySelectorAll('.on')].map(b => b.dataset.w) : (o.veidi || ''), dati: SNOW ? OBJX.read(s, o) : J(o.dati) });
       closeSheet(); toast('Saglabāts' + (r.added ? ' · ieplānots ' + r.added : '')); await load(); } catch (err) { toast(err.message, 'err'); unbusy(e.target); } };
 }
 function editGroup(g) {
   const objs = S.D.objects.filter(o => g.adreses.indexOf(o.adrese) !== -1);
-  const s = sheet(`<div class="hd"><h3>Grupa: ${esc(g.name)}</h3>${X}</div><p style="font-weight:700;color:var(--ink2);margin:0 0 12px">${objs.length} objekti. ${SNOW ? 'Traktorists attieksies uz visiem.' : 'Biežums attieksies uz visiem; ' + esc(APP.unit) + ' paliek katram savs (objekti bez tiem grafikā nenonāk).'}</p>
-    ${SNOW ? crewField('') : `<div class="f"><label for="gRz">Reizes gadā (pēc līguma)</label><input id="gRz" type="number" min="1" max="52" inputmode="numeric" placeholder="Piem. 2"></div>`}
+  const s = sheet(`<div class="hd"><h3>Grupa: ${esc(g.name)}</h3>${X}</div><p style="font-weight:700;color:var(--ink2);margin:0 0 12px">${objs.length} objekti. ${SNOW ? 'Traktorists attieksies uz visiem.' : 'Ieslēgt vai izslēgt mazgāšanu visiem grupas objektiem.'}</p>
+    ${SNOW ? crewField('') : `<p style="margin:0 0 12px;font-size:13px;font-weight:700;color:var(--ink2)">Reizes gadā un platību labo Mājas lietā. <a href="/sh/#ml" target="_top">Labot Mājas lietā</a></p>`}
     <div class="checks f"><label><input type="checkbox" id="gAct" checked> ${esc(APP.actL)} (visi grupas objekti)</label></div>
     <div class="acts" style="grid-template-columns:1fr"><button class="btn-dk" id="gSave">Saglabāt visiem</button></div>`);
   s.querySelector('#gSave').onclick = async (e) => { busy(e.target, '…');
-    try { const act = $('gAct').checked, rz = +$('gRz').value || 0, it = rz ? Math.max(1, Math.floor(365 / rz)) : S.D.cfg.interval, br = SNOW ? $('eBr').value.trim() : null;
-      const r = await api('saveObj', { objs: objs.map((o, i) => ({ adrese: o.adrese, qty: SNOW ? 1 : o.qty || 0, intervals: it, seq: SNOW ? (o.seq || i + 1) : 0, brigade: br != null && br ? br : o.brigade || '', piezime: o.piezime || '', veidi: o.veidi || '', dati: Object.assign(J(o.dati), rz ? { reizes: rz } : {}), aktivs: act })) });
+    try { const act = $('gAct').checked, rz = 0, br = SNOW ? $('eBr').value.trim() : null;
+      const r = await api('saveObj', { objs: objs.map((o, i) => ({ adrese: o.adrese, qty: SNOW ? 1 : o.qty || 0, intervals: SNOW ? 0 : intOf(o), seq: SNOW ? (o.seq || i + 1) : 0, brigade: br != null && br ? br : o.brigade || '', piezime: o.piezime || '', veidi: o.veidi || '', dati: Object.assign(J(o.dati), rz ? { reizes: rz } : {}), aktivs: act })) });
       closeSheet(); toast('Saglabāts ' + objs.length + (r.added ? ' · ieplānoti ' + r.added : '')); await load(); } catch (err) { toast(err.message, 'err'); unbusy(e.target); } };
 }
 
@@ -1003,7 +1006,7 @@ window.SHX = { app: 'stav', external: true, a2hs: true,
       {"sel": "#btnReq", "tab": "today", "title": "Pieteikums", "text": "Vajag papildu mazgāšanu? Izvēlieties adresi, līmeņus un laiku."},
       {"sel": "#view .list .stop, #view .list", "tab": "today", "title": "Dienas adreses", "text": "Redzat, kas jau nomazgāts un kas vēl gaida. Uzspiediet adresi, lai redzētu bildes."},
       {"sel": "#tabs [data-t=\"month\"]", "title": "Grafiks", "text": "Viss mēnesis kalendārā. Vadītājam — arī mēneša atskaite."},
-      {"sel": "#tabs [data-t=\"objs\"]", "title": "Objekti", "text": "Katrai stāvvietai platība un cik reizes gadā mazgāt."},
+      {"sel": "#tabs [data-t=\"objs\"]", "title": "Objekti", "text": "Stāvvietas, brigāde un piezīme. Platību un reizes gadā labo Mājas lietā."},
       {"sel": "#btnHelp", "title": "Palīdzība", "text": "Šeit atkal atradīsiet pamācību un pievienošanu sākuma ekrānam. Veiksmīgu darbu!"}
     ],
     admin: [
@@ -1011,7 +1014,7 @@ window.SHX = { app: 'stav', external: true, a2hs: true,
       {"sel": "#view .list .stop, #view .list", "tab": "today", "title": "Paziņot iedzīvotājiem", "text": "Pie adreses redzams, līdz kuram datumam jāpaziņo. Atveriet adresi — tur ir paziņojums izdrukai un poga «Atzīmēt: paziņots»."},
       {"sel": "#view .list .stop, #view .list", "tab": "today", "title": "Dienas adreses", "text": "Redzat, kas jau nomazgāts un kas vēl gaida. Uzspiediet adresi, lai redzētu bildes."},
       {"sel": "#tabs [data-t=\"month\"]", "title": "Grafiks", "text": "Viss mēnesis kalendārā. Vadītājam — arī mēneša atskaite."},
-      {"sel": "#tabs [data-t=\"objs\"]", "title": "Objekti", "text": "Katrai stāvvietai platība un cik reizes gadā mazgāt."},
+      {"sel": "#tabs [data-t=\"objs\"]", "title": "Objekti", "text": "Stāvvietas, brigāde un piezīme. Platību un reizes gadā labo Mājas lietā."},
       {"sel": "#tabs [data-t=\"rules\"]", "title": "Noteikumi", "text": "Cik dienas iepriekš paziņot iedzīvotājiem, slodze dienā, sezona un darba dienas."},
       {"sel": "#btnHelp", "title": "Palīdzība", "text": "Šeit atkal atradīsiet pamācību un pievienošanu sākuma ekrānam. Veiksmīgu darbu!"}
     ],
