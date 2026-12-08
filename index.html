@@ -158,7 +158,8 @@ button,.chip,.tab{-webkit-user-select:none;user-select:none;touch-action:manipul
 .gpw{display:block;margin:0 auto 10px;border:0;background:none;color:var(--ink3);font-weight:700;font-size:13px;min-height:44px;text-decoration:underline}
 @media (max-width:600px){.navb .pill,.nx .pill,.acts button,.pill.big{min-height:56px;font-size:16px}#why button{min-height:52px}}
 </style>
-<style>/* Figma 16.x — vienotais izskats (sh-ui.css) + lietotnes papildinājumi. Vecie elementi (lapas, karte, noteikumi) jaunajos toņos. */
+<style>.st-kad{margin:0 0 10px}.st-kadb{width:100%;margin:0 0 14px}
+/* Figma 16.x — vienotais izskats (sh-ui.css) + lietotnes papildinājumi. Vecie elementi (lapas, karte, noteikumi) jaunajos toņos. */
 :root{--bg:#f1f4f2;--surf:#fff;--surf2:#f5f7f6;--ink:#17201c;--ink2:#3c4541;--ink3:#59625e;--r-base:12px}
 :root[data-theme="dark"]{--bg:#0b120f;--surf:#151d1a;--surf2:#1b2521;--ink:#eef2ef;--ink2:#c9d1cd;--ink3:#9aa49f}
 body.u-app{min-height:100vh;min-height:100dvh}
@@ -993,6 +994,17 @@ function drawObjs(v) {
   $('oL').onclick = (e) => { const b = e.target.closest('[data-a]'); if (b) openScr({ k: 'obj', a: b.dataset.a }); };
 }
 function objCard(o) { if (o) openScr({ k: 'obj', a: o.anorm }); }
+/* Vietas un m² no Mājas lietas kadastra (pazemes stāvvietas telpu grupas; Worker boot → kad): tukšu vietu skaitu serveris aizpilda pats; ja atšķiras — «Kadastrā: …» + admins «Ņemt no kadastra» */
+const kadOf = (o) => (S.D && S.D.kad || {})[o.anorm];
+function kadDiff(o) { const K = kadOf(o), d = J(o.dati), r = []; if (!K) return r;
+  if (K.m2 && Math.round(+o.qty || 0) !== Math.round(K.m2)) r.push(qf(K.m2));
+  if (K.n && +d.vietas !== K.n) r.push(vietL(K.n));
+  return r; }
+function kadNote(o) { const r = MGR() ? kadDiff(o) : []; if (!r.length) return '';
+  return `<div class="u-note st-kad">${ic('info', 20)}<span style="flex:1">${L3('Kadastrā: ', 'В кадастре: ', 'In cadastre: ')}${esc(r.join(' · '))}</span></div>${can('admin') ? `<button type="button" class="u-btn line st-kadb" data-kad="${esc(o.anorm)}">${L3('Ņemt no kadastra', 'Взять из кадастра', 'Use cadastre data')}</button>` : ''}`; }
+function kadBind(v) { v.querySelectorAll('[data-kad]').forEach(b => b.onclick = async () => { const o = S.objBy[b.dataset.kad]; if (!o) return; b.disabled = true;
+  try { const r = await api('kadTake', { anorm: o.anorm }); o.qty = r.qty; o.dati = JSON.stringify(r.dati || {}); toast(L3('Paņemts no kadastra', 'Взято из кадастра', 'Taken from cadastre'), 'ok'); draw(); }
+  catch (err) { b.disabled = false; toast(err.message, 'err'); } }); }
 async function scrObj(v, sc) {
   const D = S.D, o = S.objBy[sc.a]; if (!o) { S.scr = null; return draw(); }
   const act = active(o), d = J(o.dati), next = VV().filter(x => x.anorm === o.anorm && x.statuss === 'plan').map(x => x.datums).sort()[0], last = ((D.last || []).find(l => l.anorm === o.anorm) || {}).d;
@@ -1002,11 +1014,13 @@ async function scrObj(v, sc) {
       ${d.iebrauc ? kv(L3('Iebraukt', 'Въезд', 'Entrance'), d.iebrauc) : ''}${d.vieta ? kv(L3('Kur izlikt paziņojumu', 'Где вывесить объявление', 'Where to post the notice'), d.vieta) : ''}${o.brigade ? kv(L3('Izpildītājs', 'Исполнитель', 'Contractor'), o.brigade) : ''}
       ${kv(L3('Nākamā reize', 'Следующий раз', 'Next time'), next ? WD[dow(next) - 1] + ', ' + lvS(next) : '—')}${kv(L3('Pēdējā', 'Последний', 'Last'), last ? lvS(last) : '—')}
       ${o.piekluve ? kv(L3('Piekļuve', 'Доступ', 'Access'), o.piekluve) : ''}${o.piezime ? kv(L3('Piezīme', 'Заметка', 'Note'), o.piezime) : ''}</div>
+    ${kadNote(o)}
     <a class="lnk" href="${gmaps}" target="_blank" rel="noopener">${ic('map', 18)}Google Maps</a>
     <p class="u-cap" style="padding:4px 0 0">${L3('Bildes pēc darba', 'Фото после работы', 'Photos after work')}</p><div id="oPh" class="pgrid ro"><span class="u-sub">${L3('Ielādē…', 'Загрузка…', 'Loading…')}</span></div>
     <p class="u-cap" style="padding:4px 0 0">${L3('Vēsture', 'История', 'History')}</p><div id="oHist" class="u-card"></div>
     ${MGR() ? foot(`<button type="button" class="u-btn line" id="oEdit">${L3('Labot', 'Изменить', 'Edit')}</button>${act && !openDarbs(o.anorm) ? `<button type="button" class="u-btn green" id="oSend">${ic('send')}${L3('Nosūtīt izpildītājam', 'Отправить исполнителю', 'Send to the contractor')}</button>` : ''}`) : ''}`;
   const ed = $('oEdit'); if (ed) ed.onclick = () => editObj(o);
+  kadBind(v);
   const se = $('oSend'); if (se) se.onclick = () => { S.sel = new Set([o.anorm]); S.tab = 'new'; S.scr = null; try { if (history.state && history.state.stscr) history.back(); } catch (e) {} draw(); };
   try {
     const h = (await api('obj', { anorm: o.anorm })).hist; if (!S.scr || S.scr.a !== sc.a) return;
