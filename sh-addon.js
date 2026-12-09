@@ -31,7 +31,7 @@
   .shx-who{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--brand-soft,rgba(15,107,92,.08));font-weight:700}
   .shx-who small{display:block;font-weight:600;color:var(--ink-3,#6b7270);font-size:12px}
   .shx-menu{display:grid;gap:8px;margin:0 0 16px}
-  .shx-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid var(--line,rgba(0,0,0,.1));
+  .shx-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.1));
     background:var(--surface-solid,#fff);color:var(--ink,#111);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-align:left}
   .shx-menu button.red{color:#c02626}
   [data-theme="dark"] .shx-menu button.red{color:#ff8f8f}
@@ -39,24 +39,24 @@
   .shx-sheet{position:fixed;inset:0;z-index:300;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,20,16,.45);animation:shxFade .2s}
   @media(min-width:640px){.shx-sheet{align-items:center}}
   @keyframes shxFade{from{opacity:0}}
-  .shx-sheet .box{width:min(440px,100%);max-height:88vh;overflow:auto;background:var(--surface-solid,var(--surface,#fff));color:var(--ink,#111);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:shxUp .28s cubic-bezier(.2,.8,.2,1)}
-  @media(min-width:640px){.shx-sheet .box{border-radius:18px}}
+  .shx-sheet .box{width:min(440px,100%);max-height:88vh;overflow:auto;background:var(--surface-solid,var(--surface,#fff));color:var(--ink,#111);border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:shxUp .28s cubic-bezier(.2,.8,.2,1)}
+  @media(min-width:640px){.shx-sheet .box{border-radius:16px}}
   @keyframes shxUp{from{transform:translateY(30px);opacity:0}}
   .shx-sheet .hd{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
   .shx-sheet .hd h3{margin:0;font-size:18px;font-weight:800}
   .shx-sheet .copy{margin:4px 0 0;text-align:center;font-size:11px;font-weight:700;opacity:.6}
-  .shx-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(127,127,127,.12);color:inherit;font-size:20px;line-height:1;cursor:pointer}
+  .shx-x{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.1));background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer}
   .tour-ov{position:fixed;inset:0;z-index:500}
   .tour-hole{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(8,20,16,.6);outline:2px solid rgba(255,255,255,.85);outline-offset:2px;transition:top .3s ease,left .3s ease,width .3s ease,height .3s ease;pointer-events:none}
   .tour-hole.none{width:0!important;height:0!important;top:50%!important;left:50%!important;outline:0}
-  .tour-tip{position:fixed;z-index:501;width:min(340px,calc(100vw - 24px));padding:16px 16px 14px;border-radius:14px;background:#fff;color:#111;border:1px solid rgba(0,0,0,.08);
+  .tour-tip{position:fixed;z-index:501;width:min(340px,calc(100vw - 24px));padding:16px 16px 14px;border-radius:16px;background:#fff;color:#111;border:1px solid rgba(0,0,0,.08);
     box-shadow:0 20px 50px -12px rgba(0,0,0,.45);transition:top .3s ease,left .3s ease;animation:shxIn .25s ease-out}
   :root[data-theme="dark"] .tour-tip,.dark .tour-tip{background:#1b2321;color:#f1f4f2}
   .tour-tip h4{margin:0 0 6px;font-size:17px;font-weight:800;letter-spacing:-.01em}
   .tour-tip p{margin:0 0 14px;font-size:14.5px;line-height:1.45;opacity:.85}
   .tour-tip .tbtns{display:flex;align-items:center;gap:8px}
   .tour-tip .tbtns .skip{margin-right:auto;border:0;background:none;color:inherit;opacity:.6;font-weight:800;font-size:14px;cursor:pointer;padding:8px 6px;min-height:44px}
-  .tour-tip .tbtns button.b{min-height:42px;padding:9px 16px;border-radius:10px;border:1px solid rgba(0,0,0,.12);background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}
+  .tour-tip .tbtns button.b{min-height:48px;padding:9px 18px;border-radius:12px;border:1px solid rgba(0,0,0,.12);background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}
   .tour-tip .tbtns button.p{background:var(--brand,#0f6b5c);border-color:transparent;color:#fff}
   .tour-dots{display:flex;gap:4px;margin:0 0 12px}
   .tour-dots i{width:6px;height:6px;border-radius:3px;background:rgba(127,127,127,.35);transition:width .2s}

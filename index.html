@@ -18,7 +18,6 @@
 <!-- SH | Pazemes stāvvietas — Pazemes stāvvietu mazgāšanas grafiks, iedzīvotāju paziņošana iepriekš, izpilde ar bildi. © VAITKEVIX -->
 <style>
 :root{--r-base:14px;--r-xs:calc(var(--r-base)*.5);--r-sm:calc(var(--r-base)*.72);--r-md:var(--r-base);--r-lg:calc(var(--r-base)*1.43);--r-xl:calc(var(--r-base)*2);--r-pill:999px}/*SH rādiusi: maini --r-base*/
-
 :root{--bg:#f1f4f2;--surf:#fff;--surf2:#f3f5f4;--ink:#17201c;--ink2:#4a534f;--ink3:#6d7672;--dark:#17201c;--ondark:#fff;
   --mint:#d6e8e1;--sand:#f4e4b4;--sky:#d8e6f2;--rose:#f5dbe3;--lilac:#e2ddf2;--peach:#f8dcc6;--ok:#2f5d45;--warn:#6b4a00;--bad:#8a2a3b}
 :root[data-theme="dark"]{--bg:#0b120f;--surf:#151d1a;--surf2:#1b2521;--ink:#eef2ef;--ink2:#b4bdb8;--ink3:#8b958f;--dark:#eef2ef;--ondark:#0b120f;
@@ -32,15 +31,10 @@ button{cursor:pointer}
 .top{display:flex;align-items:center;gap:12px;margin:0 0 14px}
 .top .t{flex:1;min-width:0}
 .top small{display:block;font-size:13px;font-weight:700;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top .lg{width:44px;height:44px;border-radius:var(--r-md,14px);background:var(--mint);color:var(--ink);display:grid;place-items:center;flex:none}
-.top .bn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(17px,4.6vw,20px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
-.pt{margin:0 0 14px;font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--surf);display:grid;place-items:center;flex:none;color:var(--ink)}
 .ib.dk{background:var(--dark);color:var(--ondark)}
 .card{border-radius:var(--r-xl,28px);background:var(--surf);padding:16px 18px}
-.mint{background:var(--mint)}.sand{background:var(--sand)}.sky{background:var(--sky)}.rose{background:var(--rose)}.lilac{background:var(--lilac)}
-.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}
-.sec h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.sand{background:var(--sand)}.sky{background:var(--sky)}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:var(--r-pill,999px);background:var(--surf);font-size:14px;font-weight:800;text-decoration:none;color:var(--ink);white-space:nowrap}
 .pill.dk{background:var(--dark);color:var(--ondark)}
 .pill.big{min-height:56px;padding:0 22px;font-size:16px}
@@ -48,12 +42,6 @@ button{cursor:pointer}
 .seg::-webkit-scrollbar{display:none}
 .seg button{min-height:40px;padding:0 16px;border:0;border-radius:var(--r-pill,999px);background:transparent;font-size:14px;font-weight:800;white-space:nowrap}
 .seg button.on{background:var(--dark);color:var(--ondark)}
-.banner{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r-xl,28px);margin:0 0 12px}
-.banner b{display:block;font-size:14px;font-weight:800}.banner div>span{display:block;font-size:12.5px;font-weight:700;color:var(--ink2)}
-.banner .dot{display:grid;place-items:center;color:var(--ink)}
-.dot{width:40px;height:40px;border-radius:50%;background:var(--surf);display:grid;place-items:center;flex:none}
-.prog .row{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink2)}
-.prog .big{display:flex;align-items:baseline;gap:6px;margin-top:4px}.prog .big b{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}.prog .big span{font-size:16px;font-weight:800;color:var(--ink2)}
 .bar{height:8px;border-radius:var(--r-pill,999px);background:rgba(23,32,28,.15);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:var(--r-pill,999px);background:var(--ink)}
 .list{display:flex;flex-direction:column;gap:8px}
 .stop{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-xl,28px);background:var(--surf);border:0;width:100%;text-align:left}
@@ -74,8 +62,8 @@ button{cursor:pointer}
 .cal .wd{font-size:12px;font-weight:800;color:var(--ink3);text-align:center;padding:4px 0}
 .cal .d{min-height:84px;border-radius:var(--r-lg,20px);padding:8px;border:0;text-align:left;display:flex;flex-direction:column;gap:2px;background:var(--surf2)}
 .cal .d b{font-size:15px;font-weight:800}.cal .d span{font-size:12px;font-weight:800}.cal .d small{font-size:11px;font-weight:700;color:var(--ink2)}
-.cal .d.we{background:transparent;opacity:.55}.cal .d.blank{visibility:hidden}
-.cal .d.done{background:var(--mint)}.cal .d.rain{background:var(--sky)}.cal .d.got{background:var(--sand)}
+.cal .d.we{background:transparent;opacity:.55}
+.cal .d.done{background:var(--mint)}.cal .d.rain{background:var(--sky)}
 .cal .d.today{outline:2px solid var(--ink);outline-offset:-2px}.cal .d.sel{outline:2px dashed var(--ink);outline-offset:-2px}
 @media(max-width:560px){.cal .d{min-height:58px;padding:6px}.cal .d small{display:none}.cal .d span{font-size:11px}}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--ink2)}
@@ -124,19 +112,14 @@ button{cursor:pointer}
 .copy{text-align:center;font-size:11px;font-weight:700;color:var(--ink3);margin:24px 0 0}
 .clm{margin-top:12px}.clmc{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;border:0;font:inherit;cursor:pointer;margin:0 0 8px}.clmc b{font-weight:800}.clmc span{font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}.clmc small{font-size:12.5px;font-weight:700;color:var(--ink3)}
 .clmc.open{background:var(--rose);color:var(--ink)}.clmc.open b{color:var(--bad)}.clmc.fixed{background:var(--mint);color:var(--ink)}.clmc.fixed b{color:var(--ok)}
-.clmb{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;border:0;font:inherit;cursor:pointer;margin:0 0 12px;background:var(--rose);color:var(--ink);min-height:56px}.clmb b{color:var(--bad);font-weight:800}.clmb span{font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
 </style>
 <style>
-.top .lg{background:var(--peach)}
 .stop .st{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .chip.w{background:var(--sand);color:var(--warn)}.chip.ok{background:var(--mint);color:var(--ok)}.chip.bad{background:var(--rose);color:var(--bad)}
 .crew{margin:0 0 14px}.crew h3{margin:0 0 8px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .call{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.call .tx{flex:1 1 220px;min-width:0}
 .call .tx b{display:block;font-size:16px;font-weight:800}.call .tx span{font-size:13px;font-weight:700;color:var(--ink2)}
-.wxrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px}.wxrow::-webkit-scrollbar{display:none}
-.wxrow div{flex:none;min-width:84px;padding:10px 12px;border-radius:var(--r-lg,20px);background:var(--surf);font-size:12px;font-weight:700;color:var(--ink2)}
 @media(max-width:430px){.tabs{padding:5px;gap:2px}.tabs button{font-size:12px;padding:0 2px}}
-.wxrow div b{display:block;font-size:15px;font-weight:800;color:var(--ink)}.wxrow div.hi{background:var(--sand)}
 </style>
 <style id="sh-polish">
 @media (min-width:1000px){.list:not(:has(.stop)){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:10px;align-items:start}}   /* datorā saraksti kolonnās (maršruts paliek secībā) *//* pieskāriena sajūta, iPhone pietuvinājums, samazināta kustība */
@@ -149,10 +132,8 @@ button,.chip,.tab{-webkit-user-select:none;user-select:none;touch-action:manipul
 </style>
 <style>/* B9 cimdu režīms, nākamā adrese, valoda */
 .navb{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.rth{margin:14px 0 6px;font-size:16px;font-weight:800}.rth:first-child{margin-top:0}
-.rtm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink2)}.rtb{display:flex;flex-wrap:wrap;gap:8px}
+.rtm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink2)}
 .ordr .ib{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--surf2);color:var(--ink);display:grid;place-items:center}.ordr .ib:disabled{opacity:.3}.ordr .ib.dn svg{transform:rotate(180deg)}
-.ptrow{display:flex;align-items:baseline;gap:8px}.ptrow .pt{flex:1;min-width:0}.ptrow .lgb{flex:none;min-width:52px}
 .nxa{margin:0 0 12px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
 .nxok{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--ok)}
 .nx{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}.nx .pill{width:100%}
@@ -215,8 +196,6 @@ input[type=date].u-input,.u-input input[type=date],.u-input input[type=time]{-we
 .dc.tod{background:var(--u-dark);color:var(--u-on-dark)}
 .rtl{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding:6px 0 8px;border-top:1px solid var(--u-line)}.rtl small{flex:1 1 100%;padding-top:6px;font:600 13px/1.3 var(--u-font);color:var(--u-ink-3)}
 .lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;color:var(--u-brand);font:800 15px/1 var(--u-font);text-decoration:none;cursor:pointer;padding:0;align-self:flex-start}
-.lsw{display:flex;gap:4px;background:var(--u-seg);border-radius:10px;padding:3px}.lsw button{min-width:44px;min-height:40px;border:0;background:none;border-radius:8px;font:800 14px/1 var(--u-font);color:var(--u-ink-3);cursor:pointer}.lsw button[aria-pressed=true]{background:var(--u-surf);color:var(--u-ink)}
-.mlang{cursor:default}
 #mShx{--surface-solid:var(--u-surf);--line:var(--u-line);--ink:var(--u-ink);--ink-2:var(--ink2);--ink-3:var(--ink3);margin-top:12px;color:var(--u-ink)}#mShx .shx-who{display:none}#mShx .shx-menu button{background:var(--u-surf);color:var(--u-ink);min-height:52px;border-radius:12px;font:700 16px/1.2 var(--u-font)}
 /* lapas (sheet) un vecie bloki — jaunie toņi */
 .sheet{background:var(--u-bg);border-radius:20px 20px 0 0;display:flex;flex-direction:column;gap:2px}@media(min-width:700px){.sheet{border-radius:20px}}
@@ -233,6 +212,15 @@ input[type=date].u-input,.u-input input[type=date],.u-input input[type=time]{-we
 .gate .card{border-radius:16px}.gate input{border-radius:12px;border:1px solid var(--u-line)}
 #scrIn{display:flex;flex-direction:column;gap:12px}#scrIn .grid2{gap:12px}
 @media(min-width:900px){.vw{min-height:calc(100vh - 260px)}}
+/* vecā UI atlikumi */
+button.btn-dk,button.btn-lt,button.btn-rose{min-height:60px;border-radius:12px;font:800 18px/1.2 var(--u-font);cursor:pointer;padding:0 16px}
+button.btn-dk:not(.u-btn){border:0}button.btn-rose{border:0;background:var(--u-bad-bg);color:var(--u-bad)}
+.clm{margin-top:10px}input[type=file]::file-selector-button{min-height:48px;margin-right:12px;padding:0 16px;border-radius:12px;border:1px solid var(--u-line);background:var(--u-surf);color:var(--u-ink);font:800 15px/1 var(--u-font);cursor:pointer}
+:where(input:not([type=checkbox]):not([type=radio]),select,textarea):focus-visible{outline:2px solid var(--u-brand);outline-offset:1px}
+input[type=checkbox],input[type=radio],.checks input{accent-color:var(--u-brand)}
+#map{border-radius:16px}.photos .add{border-radius:12px;border:1.5px dashed var(--u-line)}.ib{border-radius:12px}
+.sheet{border-radius:16px 16px 0 0}@media(min-width:700px){.sheet{border-radius:16px}}
+.card.sky{background:var(--u-info-bg);color:var(--u-info);border:0}.card.sky *{color:inherit}
 </style>
 </head>
 <body class="u-app">
@@ -273,7 +261,6 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '
 const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
 const TOPWIN = (() => { try { return window.top === window; } catch (e) { return false; } })();
 const S = { pin: ls.get(PINK) || '', tab: 'jobs', day: '', ym: '', month: null, q: '', grp: '', D: null, call: '' };
-const ROLE = { admin: 'Administrators', vaditajs: 'Pieteicējs', izpilditajs: 'Izpildītājs', skatitajs: 'Skatītājs' };
 let WD = [], MON = [];   // valodā — setLangArrays()
 const addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const dow = (d) => { const w = new Date(d + 'T12:00:00Z').getUTCDay(); return w === 0 ? 7 : w; };
@@ -290,12 +277,6 @@ const intOf = (o) => o.intervals || S.D.cfg.interval;
 const reizes = (o) => +J(o.dati).reizes || 0;   // pēc līguma: reizes gadā
 const freqL = (o) => reizes(o) ? reizes(o) + '× gadā' : 'ik ' + intOf(o) + ' d.';
 const wx = (d) => (S.D.wx || {})[d] || {};
-const ICO = {
-  rain: '<path d="M7 15a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 9 3.5 3.5 0 0 1 17.5 15"/><path d="M9 18l-1 2M13 18l-1 2M17 18l-1 2"/>',
-  snow: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/>',
-  bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>'
-};
-const ico = (k) => `<span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg></span>`;
 
 function toast(t, kind) { document.querySelectorAll('.toast').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'toast' + (kind === 'err' ? ' err' : ''); el.textContent = ruS(t); document.body.appendChild(el); setTimeout(() => el.remove(), 3200); }
 const NET = 'Nav interneta vai vājš signāls — mēģiniet vēlreiz';
@@ -358,7 +339,6 @@ const PLN = (n, lv, ru, en) => { const l = LG(), a = n % 10, b = n % 100;
   if (l === 'en') return n + ' ' + (n === 1 ? en[0] : en[1]);
   return n + ' ' + (a === 1 && b !== 11 ? lv[0] : lv[1]); };
 const PW = (n, ru, en) => { const a = n % 10, b = n % 100; return LG() === 'ru' ? (a === 1 && b !== 11 ? ru[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? ru[1] : ru[2]) : (n === 1 ? en[0] : en[1]); };   // tikai vārds (RU/EN)
-function LANG() { return LG(); }
 function tr(lv, ru, en) { return L3(lv, ru, en == null ? lv : en); }
 function setLangArrays() {
   WD = L3(['P', 'O', 'T', 'C', 'Pk', 'S', 'Sv'], ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']);
@@ -618,7 +598,6 @@ const UI = { back: '<path d="M15 5l-7 7 7 7"/>', fwd: '<path d="M9 5l7 7-7 7"/>'
   list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>', moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>', lang: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>',
   group: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>', route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>' };
 const ic = (k, w) => SVG(UI[k], w);
-const TILE = '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/>';
 const COMPANY = () => !!(S.D && S.D.me.company);
 const MGR = () => can('vaditajs'), EXE = () => !can('vaditajs') && can('izpilditajs');
 const roleL = () => { const r = role(); return r === 'admin' ? L3('Administrators', 'Администратор', 'Administrator') : r === 'vaditajs' ? L3('Darbu vadītājs', 'Руководитель работ', 'Works manager')
@@ -1038,7 +1017,7 @@ const clOf = (vid) => { const L = (S.D && S.D.claims) || []; return L.find(c => 
 const clOpen = () => ((S.D && S.D.claims) || []).filter(c => c.statuss === 'atverta');
 function claimBlock(x, el) {
   if (!el) return; const c = clOf(x.id), d = document.createElement('div'); d.className = 'clm';
-  if (c) d.innerHTML = `<button type="button" class="card clmc ${c.statuss === 'atverta' ? 'open' : 'fixed'}" id="clView"><b>${c.statuss === 'atverta' ? '⚠ Pretenzija — jālabo' : '✓ Pretenzija atrisināta'}</b><span>${esc(c.teksts)}</span></button>`;
+  if (c) d.innerHTML = `<button type="button" class="card clmc ${c.statuss === 'atverta' ? 'open' : 'fixed'}" id="clView"><b>${c.statuss === 'atverta' ? ic('warn', 18) + ' Pretenzija — jālabo' : ic('check', 18) + ' Pretenzija atrisināta'}</b><span>${esc(c.teksts)}</span></button>`;
   else if (can('vaditajs')) d.innerHTML = '<button type="button" class="btn-rose" id="clNew" style="width:100%">Pretenzija</button>';
   else return;
   el.appendChild(d);
@@ -1075,14 +1054,6 @@ function claimForm(x, c) {
     try { const r = await api(c ? 'claimFix' : 'claim', c ? { cid: c.id, photos: P, piezime: t } : { id: x.id, teksts: t, photos: P }); S.D.claims = r.claims || S.D.claims; closeSheet(); toast(c ? 'Atzīmēts: labots ✓' : 'Pretenzija nosūtīta izpildītājam'); draw(); }
     catch (err) { toast(err.message, 'err'); b.disabled = false; b.textContent = c ? 'Labots' : 'Iesniegt pretenziju'; }
   };
-}
-function claimBanner() {
-  const v = $('view'); if (!v || S.tab !== 'today' || !S.D) return; const old = v.querySelector('.clmb'); if (old) old.remove();
-  const L = clOpen(); if (!L.length || !(can('izpilditajs') || can('vaditajs'))) return;
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'card clmb'; b.innerHTML = `<b>${L3('⚠ Pretenzijas', '⚠ Претензии', '⚠ Complaints')} · ${L.length}</b><span>${can('vaditajs') ? L3('Gaida izpildītāja labojumu', 'Ждёт исправления исполнителем', 'Waiting for the worker to fix') : L3('Jālabo un jāpievieno bilde', 'Исправить и добавить фото', 'Fix and add a photo')}: ${esc(L.slice(0, 3).map(c => c.adrese).join(', '))}${L.length > 3 ? '…' : ''}</span>`;
-  b.onclick = () => { if (L.length === 1) return claimView(L[0]); sheet(`<div class="hd"><h3>Pretenzijas · ${L.length}</h3>${X}</div><div class="list">${L.map(c => `<button type="button" class="card clmc open" data-cl="${esc(c.id)}"><b>${esc(c.adrese)} · ${esc(lvS(c.datums))}</b><span>${esc(c.teksts)}</span></button>`).join('')}</div>`);
-    $('sheetBg').querySelectorAll('[data-cl]').forEach(x => x.onclick = () => claimView(L.find(c => c.id === x.dataset.cl))); };
-  v.insertBefore(b, v.firstChild);
 }
 
 function noticeBy(x) { return APP.notice && S.D.cfg.noticeDays ? addDays(x.datums, -S.D.cfg.noticeDays) : ''; }
@@ -1165,7 +1136,7 @@ const chkSum = (L) => L && L.length ? ' · ✓ ' + L.filter(p => p.ok).length + 
 async function thrBlock(x, host) {
   if (!host || !S.pin || !x) return;
   const w = document.createElement('div'); w.className = 'thr f';
-  w.innerHTML = `<span class="lb">Komentāri</span><div class="thrL"><span class="mut">Ielādē…</span></div>${can('izpilditajs') ? `<div class="thrF"><input id="thrT" maxlength="1000" placeholder="Rakstīt komentāru…" aria-label="Komentārs"><button type="button" class="ib" id="thrP" aria-label="Pievienot bildi">📷</button><input type="file" id="thrIn" accept="image/*" hidden><button type="button" class="pill dk" id="thrS">Sūtīt</button></div>` : ''}`;
+  w.innerHTML = `<span class="lb">Komentāri</span><div class="thrL"><span class="mut">Ielādē…</span></div>${can('izpilditajs') ? `<div class="thrF"><input id="thrT" maxlength="1000" placeholder="Rakstīt komentāru…" aria-label="Komentārs"><button type="button" class="ib" id="thrP" aria-label="Pievienot bildi">${ic('cam', 22)}</button><input type="file" id="thrIn" accept="image/*" hidden><button type="button" class="pill dk" id="thrS">Sūtīt</button></div>` : ''}`;
   host.appendChild(w);
   const draw = (L) => { w.querySelector('.thrL').innerHTML = L.map(c => `<div class="thrM ${c.loma === 'vaditajs' ? 'v' : 'i'}"><small>${esc(c.kas)} · ${esc(String(c.laiks).slice(8, 10) + '.' + String(c.laiks).slice(5, 7) + '. ' + String(c.laiks).slice(11, 16))}</small>${c.teksts ? `<div>${esc(c.teksts)}</div>` : ''}${c.foto ? `<div class="thumbs">${thumbs(c.foto, 'Komentāra bilde')}</div>` : ''}</div>`).join('') || '<span class="mut">Vēl nav komentāru</span>'; ruDom(w);
     (S.D.threadN = S.D.threadN || {})[x.id] = L.length; };
@@ -1176,7 +1147,7 @@ async function thrBlock(x, host) {
     w.querySelector('#thrP').onclick = () => w.querySelector('#thrIn').click();
     w.querySelector('#thrIn').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { send([await shrink(f, 1400)]); } catch (err) { toast(err.message, 'err'); } }; }
 }
-const thrN = (x) => { const n = ((S.D && S.D.threadN) || {})[x.id]; return n ? ` · 💬 ${n}` : ''; };
+const thrN = (x) => { const n = ((S.D && S.D.threadN) || {})[x.id]; return n ? ` · ${n} koment.` : ''; };
 function chkEditor(host) {
   if (!host || !can('admin')) return;
   const L = (S.D.checklist || []).map(p => (p.req ? '*' : '') + (p.veids ? '[' + p.veids + '] ' : '') + p.t).join('\n');
@@ -1260,7 +1231,7 @@ const DONE = { before: true, start: true, startL: 'Sākt mazgāšanu', whysNote:
     <div class="f"><label for="dVi">Neizbraukušās mašīnas — vietu numuri</label><input id="dVi" placeholder="Piem. 12, 15, 31 — šīs vietas atkārtos pēc ${+S.D.cfg.repeatDays || 7} d." inputmode="text"><small style="display:block;margin:4px 4px 0;font-size:12.5px;font-weight:700;color:var(--ink2)">Ja aizpildīts — darbs būs «Daļēji», vajag bildi ar mašīnām; plānā automātiski atkārtojums tikai šīm vietām.</small></div>`,
   bind: (s) => { chipBind(s, 'dL'); chipBind(s, 'dNo'); },
   read: (s) => { const L = chipVal(s, 'dL').map(x => parseInt(x)); if (!L.length) { toast('Atzīmējiet notīrītos līmeņus', 'err'); return false; } return { limeni: L, notekas: chipVal(s, 'dNo') || '', auto: val(s, 'dAu'), vietas: val(s, 'dVi') }; },
-  show: (iz) => [iz.vietas ? '<b>Daļēji</b> · neizbraukušās vietas: ' + esc(iz.vietas) : '', iz.limeni && iz.limeni.length ? 'līmeņi ' + iz.limeni.join(', ') : '', iz.notekas ? 'notekas: ' + esc(iz.notekas) : '', iz.auto ? '🚗 ' + esc(iz.auto) : ''].filter(Boolean).join(' · ') };
+  show: (iz) => [iz.vietas ? '<b>Daļēji</b> · neizbraukušās vietas: ' + esc(iz.vietas) : '', iz.limeni && iz.limeni.length ? 'līmeņi ' + iz.limeni.join(', ') : '', iz.notekas ? 'notekas: ' + esc(iz.notekas) : '', iz.auto ? 'auto: ' + esc(iz.auto) : ''].filter(Boolean).join(' · ') };
 const REPORT = (rows) => { const m = rows.reduce((a, r) => a + mins(r.sakums, r.laiks), 0), au = rows.filter(r => r.iz.auto).length, nt = rows.filter(r => r.iz.notekas && r.iz.notekas !== 'Kārtībā').length;
   return L3(rows.length + ' stāvvietas', PLN(rows.length, [], ['паркинг', 'паркинга', 'паркингов'], []), PLN(rows.length, [], [], ['car park', 'car parks'])) + ' · ' + hf(m) + (au ? L3(' · ar traucējošiem auto ', ' · с мешающими авто ', ' · with cars in the way ') + au : '') + (nt ? L3(' · notekas jālabo ', ' · стоки чинить ', ' · drains to fix ') + nt : ''); };
 const OBJX = { fields: (o) => { const d = J(o.dati); return `<div class="row2"><div class="f"><label for="eLi">Līmeņi</label><input id="eLi" type="number" min="1" max="10" inputmode="numeric" value="${d.limeni || 1}"></div></div><div class="f"><label for="eVi">Kur izlikt paziņojumu</label><input id="eVi" value="${esc(d.vieta || '')}" placeholder="Piem. kāpņu telpās un liftā"></div>`; },
@@ -1438,7 +1409,7 @@ window.SHX = { app: 'stav', external: true, a2hs: true,
   }
 };
 </script>
-<script src="sh-addon.js?v=4"></script>
+<script src="sh-addon.js?v=919a7bc3"></script>
 <script>
 if (S.D) { if (window.SHXR && !S.tq) { S.tq = 1; SHXR.maybeTour(); } }
 </script>
