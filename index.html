@@ -1291,7 +1291,7 @@ async function drawMap(v) {
   const RC = ['#17201c', '#2f6fb0', '#a4473a', '#6b4fa0', '#2f7d6d', '#b0702f'], rcOf = (br) => RT.length > 1 ? RC[Math.max(0, RT.findIndex(r => r.br === (br || ''))) % RC.length] : RC[0];
   const objs = D.objects.filter(active), withC = objs.filter(o => o.lat), noC = objs.filter(o => o.lat == null).length;
   const seg = SNOW ? '' : `<div class="seg" style="margin:0 0 12px">${[0, 1, 2].map(i => addDays(D.today, i)).concat(D.visits.some(x => x.datums === d) && [0, 1, 2].every(i => addDays(D.today, i) !== d) ? [d] : []).map(x => `<button type="button" data-d="${x}" class="${x === d ? 'on' : ''}">${x === D.today ? 'Šodien' : x === addDays(D.today, 1) ? 'Rīt' : WD[dow(x) - 1] + ' ' + lvS(x)}</button>`).join('')}</div>`;
-  v.innerHTML = `${seg}<div class="grid2"><div class="main"><div id="map" style="height:min(62vh,620px);border-radius:var(--r-xl,28px);overflow:hidden;background:var(--surf)"></div>
+  v.innerHTML = `${seg}<div class="grid2"><div class="main"><div id="map" style="height:min(calc(62 * var(--spa-vh,1vh)),620px);border-radius:var(--r-xl,28px);overflow:hidden;background:var(--surf)"></div>
       <div class="legend"><span><i style="background:#3f7d5a;border-radius:50%"></i>${esc(APP.doneL)}</span><span><i style="background:#17201c;border-radius:50%"></i>${SNOW ? 'Maršrutā' : 'Ieplānots šai dienai'}</span><span><i style="background:#c98a00;border-radius:50%"></i>${SNOW ? 'Tīra tagad' : 'Pārcelts'}</span><span><i style="background:#b9c2bd;border-radius:50%"></i>Citi objekti</span></div></div>
       <div class="side"><div class="card" style="margin:0 0 8px"><b style="font-weight:800">${SNOW ? day.length + ' ' + L3('adreses izsaukumā', 'адресов в вызове', 'addresses in the call-out') : L3(day.length + ' izbraukumi', PLN(day.length, [], ['выезд', 'выезда', 'выездов'], []), PLN(day.length, [], [], ['visit', 'visits'])) + ' · ' + qf(day.reduce((n, x) => n + (+((S.objBy[x.anorm] || {}).qty) || 0), 0))}</b>
         <p style="margin:4px 0 0;font-size:13px;font-weight:700;color:var(--ink2)">${L3(withC.length + ' no ' + objs.length + ' objektiem uz kartes', withC.length + ' из ' + objs.length + ' объектов на карте', withC.length + ' of ' + objs.length + ' properties on the map')}${noC ? ' · ' + L3(noC + ' vēl bez koordinātām', 'без координат: ' + noC, noC + ' without coordinates yet') : ''}</p>
@@ -1409,7 +1409,7 @@ window.SHX = { app: 'stav', external: true, a2hs: true,
   }
 };
 </script>
-<script src="sh-addon.js?v=919a7bc3"></script>
+<script src="sh-addon.js?v=5344501d"></script>
 <script>
 if (S.D) { if (window.SHXR && !S.tq) { S.tq = 1; SHXR.maybeTour(); } }
 </script>
